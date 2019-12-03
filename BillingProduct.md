@@ -72,7 +72,7 @@ API:
 ```ts
 router.get("/api/products", AuthCtrl.checkUserIdToken, upload.none(), ProductCtrl.getAllProducts);
 router.get("/api/products/:productId", AuthCtrl.checkUserIdToken, upload.none(), ProductCtrl.getProduct);
-router.post("/api/products", AuthCtrl.checkUserIdToken, upload.none(), ProductCtrl.createProduct);
+router.post("/api/products", AuthCtrl.checkUserIdToken, productUpload.fields([{ name: 'banner', maxCount: 1 }]), UploadFileCtrl.createUploadFile, ProductCtrl.createProduct);
 router.put("/api/products/:productId", AuthCtrl.checkUserIdToken, productUpload.fields([{ name: 'banner', maxCount: 1 }]), UploadFileCtrl.createUploadFile, ProductCtrl.updateProduct);
 // router.put("/api/products/:productId/banner", AuthCtrl.checkUserIdToken, ProductCtrl.updateProductBanner);
 router.delete("/api/products/:productId", AuthCtrl.checkUserIdToken, upload.none(), ProductCtrl.deleteProduct);
