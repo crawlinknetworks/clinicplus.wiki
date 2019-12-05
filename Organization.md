@@ -15,7 +15,7 @@ const schema = new mongoose.Schema({
         coordinates: []
     },
     contactName: String,
-    constactPhone: String,
+    contactPhone: String,
     contactEmail: String,
     orgType: String,
 }, { timestamps: true });
