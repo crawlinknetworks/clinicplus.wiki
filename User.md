@@ -3,6 +3,21 @@ module: core
 MODEL:
 ```ts
 
+const schema = new mongoose.Schema({
+    org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
+    clients: [{ type: mongoose.Schema.Types.ObjectId, ref: 'clients' }], // user is linked to clints of the org
+    projects: [{ type: mongoose.Schema.Types.ObjectId, ref: 'projects' }], // user linked to project of the org
+    staff: { type: mongoose.Schema.Types.ObjectId, ref: 'employees' }, // user is linked to staff of the org
+    name: String,
+    email: String,
+    phone: String,
+    isAdmin: Boolean,
+    isSupport: Boolean,
+    isSuper: Boolean,
+    isSales: Boolean,
+    address: String,
+    photo: String,
+}, { timestamps: true });
 
 ```
 
