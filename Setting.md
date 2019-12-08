@@ -5,15 +5,15 @@ MODEL:
 ```ts
 const schema = new mongoose.Schema({
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
-    smsSenderId: String,
-    reportHeader: String,
-    reportFooter: String,
-    enabledFeatures: [Number],
+    smsBalance: { type: Number, default: 0 },           // Remaining sms Balance
+    usersLimit: { type: Number, default: 0 },           // allocated users count
+    subExpiryAt: { type: Date, defaut: new Date() },      // Subscription expiry date
+    allowedUsers: { type: Number, default: 10 },           // allocated users count
+    allowedFeatures: [Number],
+    plan: String,
+    planExpiryAt: { type: Date, defaut: new Date() },      // Subscription expiry date
     billingAddress: String,
-    billingTaxNo: String,
-    contactName: String,
-    contactEmail: String,
-    contactPhone: String,
+    billingTaxNo: String, // GST No
 }, { timestamps: true });
 
 ```
