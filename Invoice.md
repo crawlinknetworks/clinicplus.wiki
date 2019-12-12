@@ -3,13 +3,17 @@ Module: order
 MODEL:
 ```ts
 
+
 const schema = new mongoose.Schema({
+    sid: Number,
     org: { type: mongoose.Schema.Types.ObjectId, ref: 'organizations' },
-    doctor: { type: mongoose.Schema.Types.ObjectId, ref: 'doctors' },
-    patient: { type: mongoose.Schema.Types.ObjectId, ref: 'patients' },
-    invoiceNo: Number,
+
     note: String,  // note
     date: Date,
+
+    contactName: String,
+    contactPhone: String,
+    contactEmail: String,
 
     billingTaxNo: String, // Customer Tax number, GST number
     deliveryAddress: String, // TODO: Customer delivery address
@@ -26,24 +30,35 @@ const schema = new mongoose.Schema({
     balanceAmount: Number, // Balance amount
     isPaid: { type: Boolean, default: false },
     isCanceled: { type: Boolean, default: false },
+    isManual: { type: Boolean, default: false }, // Is this invoice manually create
 
-    doctorName: String,
-    doctorNo: Number,
-    patientName: String,
-    patientAge: String,
-    patientGender: String,
-    patientNo: Number,
-    patientAddress: String,
+    // Payment gateway
+    paymentMode: String, // Online/cash/card/UPI
+    paymentNote: String, // Payment reference note
+    paymentGateway: {
+        name: String,  // Payment gateway name razorpay
+        txnId: String,  // payment gateway transaction Id
+        taxNo: String, // Razorpay GST no is : 29AAGCR4375J1ZU
+        txnFee: Number,
+        txnCurrency: String,
+        txnAmount: Number,
+        txnTotalFeeAmount: Number, // txnFeeAmount + txnTaxAmount
+        txnFeeAmount: Number,
+        txnTaxAmount: Number,
+        txnTaxPercent: Number,
+        txnResponse: {},
+    },
 
     items: [{
         test: { type: mongoose.Schema.Types.ObjectId, ref: 'tests' },
-        testResult: {},
-
-        taxAmount: Number,
-        totalAmount: Number,
+        name: String,
+        desc: String,
         quantity: Number,
         price: Number,
         netAmount: Number,
+        totalAmount: Number,
+        taxAmount: Number,
+        taxPercent: Number,
         taxes: [{
             _id: false,
             name: String,
@@ -52,11 +67,6 @@ const schema = new mongoose.Schema({
         }],
     }],
 
-    status: String,  // Draft, Processing, Ready, Close
-    remarks: String,
-    printedAt: Date,  // For lab test report
-    orderAt: Date,  // For lab test report
-    sampleAt: Date,  // For lab test report
 }, { timestamps: true });
 
 ```
