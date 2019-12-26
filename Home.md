@@ -6,13 +6,13 @@ FEATURES:
 |---|---|---|---|
 | Multi-User access | For an organization, multiple user can log in simultaneously  | Completed | |
 | Manage Test Item | Org Admin can manage the Test Item and Pricing | Completed | |
-| New pathology test Order| |||
+| New pathology test Order| | Completed ||
 | Payment Collection||||
-| Print Test Report||||
-| Save Doctor List||||
-| Save patient List||||
-| Every day statistic||||
-| Monthly Staticstic ||||
+| Print Test Report||Completed||
+| Save Doctor List||Completed||
+| Save patient List||Completed||
+| Every day statistic||Completed||
+| Monthly Staticstic ||Completed||
 |Take Appointment||||
 | Store Doctor Prescription ||||
 | Send Test report To mail ||||
